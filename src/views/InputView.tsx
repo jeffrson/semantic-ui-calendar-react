@@ -67,6 +67,7 @@ class FormInputWithRef extends React.Component<FormInputProps, any> {
 }
 
 interface InputViewProps {
+  children?: React.ReactNode;
   /** Used for passing input dom node (input field or inline calendar) to parent component. */
   onMount: (e: HTMLElement) => void;
   /** Called after input field value has changed. */
@@ -277,7 +278,7 @@ class InputView extends React.Component<InputViewProps, any> {
               onMouseEnter={this.onMouseEnter}
               style={{ outline: 'none' }}
               tabIndex={0}
-              ref={(ref) => this.popupNode = ref}
+              ref={(ref) => { this.popupNode = ref; }}
             >
               {renderPicker()}
             </div>

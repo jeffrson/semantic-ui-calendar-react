@@ -40,15 +40,15 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "react": "^16.8.0 || ^17.0.2",
-    "react-dom": "^16.8.0 || ^17.0.2",
-    "semantic-ui-react": "^2.0.3"
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0",
+    "semantic-ui-react": ">=3.0.0-beta.0"
   },
   "devDependencies": {
     "@types/lodash": "^4.14.168",
     "@types/prop-types": "^15.7.3",
-    "@types/react": "^17.0.3",
-    "@types/react-dom": "^17.0.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
     "@typescript-eslint/eslint-plugin": "^4.19.0",
     "@typescript-eslint/parser": "^4.19.0",
     "@vitejs/plugin-react": "^6.0.3",
@@ -63,9 +63,9 @@
     "jsdom": "^16.5.1",
     "mocha": "^8.3.2",
     "mockdate": "^3.0.5",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
-    "semantic-ui-react": "^2.0.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "semantic-ui-react": "github:inSynergie/Semantic-UI-React#develop",
     "sinon": "^10.0.0",
     "ts-node": "^9.1.1",
     "typescript": "^5.9.3",
@@ -79,8 +79,8 @@
     "prop-types": "^15.7.2"
   },
   "resolutions": {
-    "@types/react": "^17.0.3",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2"
+    "@types/react": "^19.2.17",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
   }
 }
