@@ -17,7 +17,7 @@ import {
   parseValue,
   buildValue,
 } from './parse';
-import { BasePickerOnChangeData } from 'src/pickers/BasePicker';
+import { BasePickerOnChangeData } from '../pickers/BasePicker';
 
 const DATES_SEPARATOR = ' - ';
 

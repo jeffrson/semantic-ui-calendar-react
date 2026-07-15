@@ -3,13 +3,12 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "moduleResolution": "bundler",
-    "baseUrl": "./",
     "outDir": "./dist",
     "allowJs": false,
-    "target": "es2020",
+    "target": "es2022",
     "jsx": "react-jsx",
     "lib": [
-      "es2020",
+      "es2022",
       "dom"
     ],
     "module": "esnext",
