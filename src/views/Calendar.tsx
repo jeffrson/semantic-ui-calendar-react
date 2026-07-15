@@ -1,12 +1,6 @@
 import * as React from 'react';
 import { Table } from 'semantic-ui-react';
 
-// interface PickerStyle {
-//   [key: string]: any;
-//   width?: string;
-//   minWidth?: string;
-// }
-
 interface CalendarProps {
   /** Table content. */
   children: React.ReactNode[];
@@ -18,20 +12,8 @@ interface CalendarProps {
   pickerStyle?: object;
 }
 
-class Calendar extends React.Component<CalendarProps, any> {
-  public static readonly propTypes: object;
-  public static readonly defaultProps = {
-    pickerWidth: '100%',
-  };
-
-  public render() {
-    const {
-      children,
-      outlineOnFocus,
-      pickerWidth,
-      pickerStyle,
-      ...rest
-    } = this.props;
+const Calendar = React.forwardRef<HTMLTableElement, CalendarProps>(
+  ({ children, outlineOnFocus, pickerWidth = '100%', pickerStyle, ...rest }, ref) => {
     const style = {
       width: pickerWidth,
       minWidth: '22em',
@@ -43,6 +25,7 @@ class Calendar extends React.Component<CalendarProps, any> {
 
     return (
       <Table
+        ref={ref}
         style={style}
         unstackable
         celled
@@ -51,7 +34,9 @@ class Calendar extends React.Component<CalendarProps, any> {
         { children }
       </Table>
     );
-  }
-}
+  },
+);
+
+Calendar.displayName = 'Calendar';
 
 export default Calendar;
