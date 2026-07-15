@@ -12,7 +12,6 @@ import Calendar from './Calendar';
 import Body from './CalendarBody/Body';
 import Header from './CalendarHeader/Header';
 
-import { findHTMLElement } from '../lib';
 
 const YEAR_CALENDAR_ROW_WIDTH = 3;
 
@@ -43,7 +42,7 @@ class YearView extends BaseCalendarView<YearViewProps, any> {
     const headerTitle = `${first(values)} - ${last(values)}`;
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         <Header
           className='suicr-year-view-header'
           title={headerTitle}

@@ -17,7 +17,6 @@ import {
   WEEKS_TO_DISPLAY,
 } from './DayView';
 
-import { findHTMLElement } from '../lib';
 
 const DAY_POSITIONS = range(WEEKS_TO_DISPLAY * 7);
 
@@ -75,7 +74,7 @@ class DatesRangeView extends BaseCalendarView<DatesRangeViewProps, any> {
     } = activeRange;
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         <Header
           width={DAY_CALENDAR_ROW_WIDTH}
           className='suicr-dates-range-view-header'

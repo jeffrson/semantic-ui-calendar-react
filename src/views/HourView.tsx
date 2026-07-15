@@ -9,7 +9,6 @@ import Calendar from './Calendar';
 import Body from './CalendarBody/Body';
 import Header, { HeaderProps } from './CalendarHeader/Header';
 
-import { findHTMLElement } from '../lib';
 
 const HOUR_CALENDAR_ROW_WIDTH = 4;
 
@@ -53,7 +52,7 @@ class HourView extends BaseCalendarView<HourViewProps, any> {
     };
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         { hasHeader && <Header { ...headerProps } /> }
         <Body
           data={values}

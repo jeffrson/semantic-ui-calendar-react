@@ -9,7 +9,6 @@ import Calendar from './Calendar';
 import Body from './CalendarBody/Body';
 import Header, { HeaderProps } from './CalendarHeader/Header';
 
-import { findHTMLElement } from '../lib';
 
 export const MONTH_CALENDAR_ROW_WIDTH = 3;
 
@@ -53,7 +52,7 @@ class MonthView extends BaseCalendarView<MonthViewProps, any> {
     };
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         { hasHeader && <Header { ...headerProps } /> }
         <Body
           width={MONTH_CALENDAR_ROW_WIDTH}

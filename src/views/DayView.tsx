@@ -10,7 +10,6 @@ import Calendar from './Calendar';
 import Body from './CalendarBody/Body';
 import Header from './CalendarHeader/Header';
 
-import { findHTMLElement } from '../lib';
 
 export const DAY_CALENDAR_ROW_WIDTH = 7;
 export const WEEKS_TO_DISPLAY = 6;
@@ -45,7 +44,7 @@ class DayView extends BaseCalendarView<DayViewProps, any> {
     } = this.props;
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         <Header
           className='suicr-day-view-header'
           width={DAY_CALENDAR_ROW_WIDTH}

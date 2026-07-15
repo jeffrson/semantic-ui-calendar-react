@@ -2,7 +2,6 @@ import range from 'lodash/range';
 import isNil from 'lodash/isNil';
 
 import * as React from 'react';
-import {findHTMLElement} from '../lib';
 
 import BaseCalendarView, {
   BaseCalendarViewProps,
@@ -71,7 +70,7 @@ class MonthRangeView extends BaseCalendarView<MonthRangeViewProps, any> {
     } = activeRange;
 
     return (
-      <Calendar ref={(e) => this.calendarNode = findHTMLElement(e)} outlineOnFocus={inline} {...rest}>
+      <Calendar ref={(node: HTMLTableElement | null) => { this.calendarNode = node ?? undefined; }} outlineOnFocus={inline} {...rest}>
         <Header
           width={MONTH_CALENDAR_ROW_WIDTH}
           className='suicr-month-range-view-header'
