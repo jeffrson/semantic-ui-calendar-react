@@ -8,7 +8,7 @@ const config = {
     path: path.resolve(__dirname, 'dist', 'umd'),
     library: 'SemanticUiCalendarReact',
     libraryTarget: 'umd',
-    filename: 'semantic-ui-calendar-react.js',
+    filename: 'semantic-ui-calendar-react-17.js',
   },
   mode: 'production',
   module: {
