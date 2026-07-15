@@ -6,16 +6,6 @@
   "main": "dist/commonjs/index.js",
   "scripts": {
     "test": "yarn env-cmd -f ./test/.env yarn mocha -r ts-node/register ./test/setup.js ./test/**/*.js",
-    "start": "yarn webpack serve",
-    "prebuild": "yarn test && yarn lint && yarn rimraf dist/*",
-    "build": "yarn build:commonjs && yarn build:es6 && yarn build:amd && yarn build:umd && yarn build:declarations",
-    "build:commonjs": "yarn tsc --module commonjs --outDir ./dist/commonjs",
-    "build:es6": "yarn tsc --module es6 --outDir ./dist/es6",
-    "build:amd": "yarn tsc --module amd --outDir ./dist/amd",
-    "build:umd": "yarn webpack --config webpack.umd.config.js",
-    "build:declarations": "yarn tsc --declaration --emitDeclarationOnly --outDir ./dist/types",
-    "publish-npm": "yarn test && yarn build && npm publish",
-    "build:example": "yarn test && yarn lint && yarn webpack --config webpack.prod.js",
     "lint": "yarn eslint src/**"
   },
   "keywords": [
@@ -45,16 +35,6 @@
     "semantic-ui-react": "^2.0.3"
   },
   "devDependencies": {
-    "@babel/cli": "^7.13.10",
-    "@babel/core": "^7.13.13",
-    "@babel/plugin-proposal-class-properties": "^7.13.0",
-    "@babel/plugin-proposal-export-default-from": "^7.12.13",
-    "@babel/plugin-proposal-export-namespace-from": "^7.12.13",
-    "@babel/plugin-syntax-dynamic-import": "^7.8.3",
-    "@babel/preset-env": "^7.13.12",
-    "@babel/preset-react": "^7.13.13",
-    "@babel/register": "^7.13.8",
-    "@babel/runtime": "^7.13.10",
     "@types/lodash": "^4.14.168",
     "@types/prop-types": "^15.7.3",
     "@types/react": "^17.0.3",
@@ -62,12 +42,7 @@
     "@typescript-eslint/eslint-plugin": "^4.19.0",
     "@typescript-eslint/parser": "^4.19.0",
     "@wojtekmaj/enzyme-adapter-react-17": "^0.6.0",
-    "babel-loader": "^8.2.2",
-    "babel-plugin-transform-react-handled-props": "^2.1.0",
-    "babel-plugin-transform-react-remove-prop-types": "^0.4.24",
-    "babel-preset-airbnb": "^5.0.0",
     "chai": "^4.3.4",
-    "cpy-cli": "^3.1.1",
     "env-cmd": "^10.1.0",
     "enzyme": "^3.11.0",
     "eslint": "^7.23.0",
@@ -79,15 +54,10 @@
     "mockdate": "^3.0.5",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
-    "rimraf": "^3.0.2",
     "semantic-ui-react": "^2.0.3",
     "sinon": "^10.0.0",
-    "ts-loader": "^8.0.18",
     "ts-node": "^9.1.1",
-    "typescript": "^4.2.3",
-    "webpack": "^5.28.0",
-    "webpack-cli": "^4.6.0",
-    "webpack-dev-server": "^3.11.2"
+    "typescript": "^4.2.3"
   },
   "dependencies": {
     "keyboard-key": "^1.1.0",
